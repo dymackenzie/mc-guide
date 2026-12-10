@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mc.mackenziedy.com</title>
+<meta name="description" content="How to join Mackenzie's Minecraft server.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: #F6F4F0;
+    --cell: #ECE8E0;
+    --ink: #141210;
+    --soft: #5C574F;
+    --grass: #2F5D1E;
+    --grass-light: #DCE6D2;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 16px/1.5 "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    font-size: 14px;
+  }
+
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    margin-top: 96px;
+    align-items: end;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 4.4vw, 46px);
+    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    max-width: 15em;
+  }
+
+  h1 span { color: var(--soft); }
+
+  .address {
+    background: var(--grass);
+    color: var(--ground);
+    border-radius: 6px;
+    padding: 18px 18px 16px;
+  }
+
+  .address .label { color: #C9D8BD; }
+
+  .address-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 14px;
+  }
+
+  .address code {
+    font-family: var(--mono);
+    font-size: clamp(18px, 2.2vw, 22px);
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  .copy {
+    flex: none;
+    font: 500 13px/1 var(--mono);
+    color: var(--grass);
+    background: var(--ground);
+    border: 0;
+    border-radius: 4px;
+    padding: 9px 12px;
+    cursor: pointer;
+  }
+
+  .copy:focus-visible { outline: 2px solid var(--ground); outline-offset: 2px; }
+
+  .address p { margin: 0; font-size: 14px; color: #E4EBDC; }
+
+  /* the connection, drawn as the path a player actually takes */
+  .path {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    background: var(--cell);
+    border-radius: 6px;
+    padding: 16px 18px;
+  }
+
+  .node {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: var(--ground);
+    border-radius: 4px;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .node small { display: block; color: var(--soft); font-size: 11px; }
+
+  .wire {
+    position: relative;
+    height: 2px;
+    background: var(--grass);
+  }
+
+  .wire span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--cell);
+    padding: 0 8px;
+    font: 500 12px/1 var(--mono);
+    color: var(--grass);
+  }
+
+  .path-note {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: var(--soft);
+  }
+
+  section { margin-top: 88px; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .step {
+    background: var(--cell);
+    border-radius: 6px;
+    padding: 16px 16px 18px;
+  }
+
+  .step .num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--grass);
+  }
+
+  .step h3 {
+    margin: 28px 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+  }
+
+  .step p { margin: 0; font-size: 15px; }
+
+  a { color: var(--grass); text-underline-offset: 2px; }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .two > div {
+    background: var(--cell);
+    border-radius: 6px;
+    padding: 16px 18px 6px;
+  }
+
+  dl, ul { margin: 12px 0 0; padding: 0; }
+
+  ul li {
+    list-style: none;
+    padding: 9px 0;
+    border-top: 1px solid #DDD8CE;
+    font-size: 15px;
+  }
+
+  dt {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding-top: 10px;
+    border-top: 1px solid #DDD8CE;
+  }
+
+  dd { margin: 2px 0 10px; font-size: 15px; }
+
+  .mono { font-family: var(--mono); font-size: .92em; }
+
+  footer {
+    margin-top: 88px;
+    font-size: 14px;
+    color: var(--soft);
+  }
+
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; margin-top: 56px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    section { margin-top: 64px; }
+  }
+
+  @media (max-width: 560px) {
+    .page { padding: 16px 16px 40px; }
+    .steps, .two { grid-template-columns: 1fr; }
+    .step h3 { margin-top: 16px; }
+    .path { grid-template-columns: 1fr; gap: 0; justify-items: start; }
+    .wire { width: 2px; height: 36px; margin-left: 18px; }
+    .wire span { left: 14px; transform: translateY(-50%); padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <span>mc.mackenziedy.com</span>
+    <span class="label">Paper 26.3</span>
+  </header>
+
+  <div class="intro">
+    <h1>Mackenzie's Minecraft server. <span>It runs on my computer at home, so you join it through Tailscale.</span></h1>
+
+    <div class="address">
+      <span class="label">Server address</span>
+      <div class="address-row">
+        <code id="addr">mc.mackenziedy.com</code>
+        <button class="copy" type="button" data-copy="mc.mackenziedy.com">Copy</button>
+      </div>
+      <p>Java Edition, version 26.3</p>
+    </div>
+  </div>
+
+  <div class="path" aria-label="Your computer connects to dyhome through Tailscale">
+    <div class="node">Your computer<small>Tailscale on</small></div>
+    <div class="wire"><span>Tailscale</span></div>
+    <div class="node">dyhome<small>the server</small></div>
+  </div>
+  <p class="path-note">If Tailscale is off on your end the address won't load anything.</p>
+
+  <section>
+    <span class="label">Joining</span>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Get Tailscale</h3>
+        <p>Download it from <a href="https://tailscale.com/download">tailscale.com/download</a> and sign in with Google, Apple, Microsoft or GitHub. It's free.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Ask me for an invite</h3>
+        <p>Message me and I'll send you a link. Open it while you're signed in to Tailscale and accept it, and a machine called dyhome shows up in your list.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Set your game to 26.3</h3>
+        <p>In the Minecraft Launcher go to Installations, then New installation. Pick release 26.3, create it and play with that one.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>Add the server</h3>
+        <p>Multiplayer, then Add Server, and put <span class="mono">mc.mackenziedy.com</span> as the address. Tailscale has to be on whenever you play.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <span class="label">On the server</span>
+        <ul>
+          <li>Survival on normal, up to 10 people at once</li>
+          <li>TNT, carpet and rail duping work</li>
+          <li>Sand duping through end portals works</li>
+          <li>String duping works</li>
+          <li>You can break bedrock</li>
+          <li>Java Edition only, so phones and consoles can't join</li>
+        </ul>
+      </div>
+      <div>
+        <span class="label">If it doesn't work</span>
+        <dl>
+          <dt>Can't connect</dt>
+          <dd>Check that Tailscale says Connected. You can also try <span class="mono">100.108.116.53</span> as the address.</dd>
+          <dt>Outdated client or Outdated server</dt>
+          <dd>Your game isn't on 26.3, so go back to step 3.</dd>
+          <dt>Unknown host</dt>
+          <dd>Some routers block the name. Use <span class="mono">100.108.116.53</span> instead.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer>Only the Minecraft server is shared with you, nothing else on my network.</footer>
+
+</div>
+
+<script>
+  // copy the address, then put the label back after a moment
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copied';
+      } catch {
+        btn.textContent = 'Select it';
+      }
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    });
+  });
+</script>
+</body>
+</html>
